@@ -1,0 +1,26 @@
+name: env_future_sales
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - typer
+  - loguru
+  - tqdm
+  - ipython
+  - ipykernel
+  - jupyterlab
+  - notebook
+  - nbconvert
+  - matplotlib
+  - seaborn
+  - numpy
+  - pandas
+  - scikit-learn
+  - statsmodels
+  - ruff
+  - pip:
+    - python-dotenv
+    - mkdocs
+    - kagglehub
+    - -e .

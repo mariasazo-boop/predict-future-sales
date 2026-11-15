@@ -1,0 +1,20 @@
+# Dependencias del proyecto (espejo de environment.yml para usuarios pip)
+typer
+loguru
+tqdm
+ipython
+ipykernel
+jupyterlab
+notebook
+nbconvert
+matplotlib
+seaborn
+numpy
+pandas
+scikit-learn
+statsmodels
+ruff
+python-dotenv
+mkdocs
+kagglehub
+-e .
