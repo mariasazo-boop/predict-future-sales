@@ -12,9 +12,10 @@ dependencies:
   - jupyterlab
   - notebook
   - nbconvert
-  - matplotlib
+  - matplotlib=3.10
   - seaborn
   - numpy
+  - libblas=*=*openblas   # MKL 2026 hace caer numpy/matplotlib en Windows (0xC06D007F)
   - pandas
   - scikit-learn
   - statsmodels

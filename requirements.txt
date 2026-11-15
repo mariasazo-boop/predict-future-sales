@@ -7,7 +7,7 @@ ipykernel
 jupyterlab
 notebook
 nbconvert
-matplotlib
+matplotlib==3.10.*
 seaborn
 numpy
 pandas
