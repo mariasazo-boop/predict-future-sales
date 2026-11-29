@@ -7,6 +7,8 @@ data/**
 *.zip
 *.csv
 *.parquet
+# Entregables del Proyecto #2 que sí se versionan
+!data/processed/submission.csv
 
 # Credenciales (nunca versionar)
 kaggle.json

@@ -4,13 +4,30 @@
     <img src="https://img.shields.io/badge/CCDS-Project%20template-328F97?logo=cookiecutter" />
 </a>
 
-Proyecto #1 — **Exploratory Data Analysis (EDA)** del dataset
+Proyecto del curso sobre el dataset
 [Predict Future Sales](https://www.kaggle.com/competitions/competitive-data-science-predict-future-sales)
-(ventas diarias de la cadena rusa 1C Company). El objetivo final de la competencia es predecir las ventas
-**mensuales** de cada par tienda‑producto para noviembre de 2015; este EDA prepara esa etapa de *forecasting*.
+(ventas diarias de la cadena rusa 1C Company). El objetivo es predecir las ventas **mensuales**
+(`item_cnt_month`) de cada par tienda‑producto para noviembre de 2015; la métrica es el RMSE.
 
-* Notebook principal: [`notebooks/01_exploratory_data_analysis.ipynb`](notebooks/01_exploratory_data_analysis.ipynb)
-* Figuras exportadas: [`reports/figures/`](reports/figures/)
+| Fase | Notebook | Salida |
+|---|---|---|
+| Proyecto #1 · EDA | [`01_exploratory_data_analysis.ipynb`](notebooks/01_exploratory_data_analysis.ipynb) | Hallazgos y datos limpios |
+| Proyecto #2 · Exploración de features | [`02_feature_exploration.ipynb`](notebooks/02_feature_exploration.ipynb) | Lags y transformaciones elegidas |
+| Proyecto #2 · Pipeline de features | [`03_feature_creation.ipynb`](notebooks/03_feature_creation.ipynb) | `models/feature_pipeline.pkl` |
+| Proyecto #2 · Entrenamiento | [`04_model_training_n_tunning.ipynb`](notebooks/04_model_training_n_tunning.ipynb) | `models/full_pipeline.pkl` |
+| Proyecto #2 · Inferencia | [`05_inference_calculation.ipynb`](notebooks/05_inference_calculation.ipynb) | `data/processed/submission.csv` |
+
+Los operadores de sklearn del pipeline (`Mapper`, lags, imputadores, codificador, Winsorizer, Yeo‑Johnson…)
+están en [`predict_future_sales/features.py`](predict_future_sales/features.py); los `.pkl` dependen de ese
+módulo, por lo que el paquete debe estar instalado (`pip install -e .`, incluido en `requirements.txt`).
+
+Uso rápido del pipeline completo:
+
+```python
+import joblib, pandas as pd
+pipeline = joblib.load("models/full_pipeline.pkl")
+pred = pipeline.predict(pd.read_csv("data/raw/test.csv"))   # test.csv crudo -> item_cnt_month
+```
 
 ## Cómo trabajar localmente
 
@@ -20,10 +37,15 @@ git clone https://github.com/mariasazo-boop/predict-future-sales.git
 cd predict-future-sales
 git pull origin main
 
-# 2. Crear y activar el entorno conda
+# 2a. Entorno con venv + pip (Python >= 3.11) — usado para el Proyecto #2
+python -m venv .venv
+.venv\Scripts\activate            # Windows  (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+python -m ipykernel install --user --name venv_future_sales --display-name "Python (.venv predict-future-sales)"
+
+# 2b. Alternativa con conda
 conda env create -f environment.yml
 conda activate env_future_sales
-python -m ipykernel install --user --name env_future_sales --display-name "Python (env_future_sales)"
 
 # 3. Descargar los datos a data/raw/ (NO se versionan, ~100 MB)
 #    - Aceptar las reglas de la competencia en Kaggle (una sola vez)
@@ -31,7 +53,10 @@ python -m ipykernel install --user --name env_future_sales --display-name "Pytho
 python -m predict_future_sales.dataset
 ```
 
-Después abrir el notebook en VS Code y seleccionar el kernel **Python (env_future_sales)**.
+> Nota (Windows): en equipos con *Smart App Control* activado, algunos binarios de conda-forge
+> (p.ej. pandas) pueden ser bloqueados; en ese caso usar la opción 2a (venv + pip).
+
+Después abrir los notebooks en VS Code y seleccionar el kernel correspondiente.
 
 ## Datos
 
