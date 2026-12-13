@@ -59,6 +59,14 @@ Key design points:
 compute `PROJ_ROOT` from `Path.cwd()`. `modeling/train.py`, `modeling/predict.py` and `plots.py` are
 untouched CCDS stubs — the real training/inference lives in notebooks 04/05.
 
+## Proyecto #3 (sibling repos)
+
+The API (`../predict_future_sales_api`, FastAPI) and web app (`../predict_future_sales_webapp`,
+Streamlit) live in separate repos next to this one, each with its own `.venv`. The API vendors an exact
+copy of `predict_future_sales/features.py` to unpickle `full_pipeline.pkl` — if the classes here change,
+retrain and copy both files there. The pipeline's real inputs are only `shop_id`, `item_id`,
+`date_block_num`.
+
 ## Git / data rules
 
 - `data/**` and `*.csv` are git-ignored (raw data ~100 MB is never committed); only `.gitkeep` files and

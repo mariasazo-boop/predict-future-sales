@@ -16,6 +16,12 @@ Proyecto del curso sobre el dataset
 | Proyecto #2 · Pipeline de features | [`03_feature_creation.ipynb`](notebooks/03_feature_creation.ipynb) | `models/feature_pipeline.pkl` |
 | Proyecto #2 · Entrenamiento | [`04_model_training_n_tunning.ipynb`](notebooks/04_model_training_n_tunning.ipynb) | `models/full_pipeline.pkl` |
 | Proyecto #2 · Inferencia | [`05_inference_calculation.ipynb`](notebooks/05_inference_calculation.ipynb) | `data/processed/submission.csv` |
+| Proyecto #3 · API de predicción | [predict_future_sales_api](https://github.com/mariasazo-boop/predict_future_sales_api) (repositorio aparte) | FastAPI que sirve `models/full_pipeline.pkl` |
+| Proyecto #3 · Web app | [predict_future_sales_webapp](https://github.com/mariasazo-boop/predict_future_sales_webapp) (repositorio aparte) | Dashboard y predicción en Streamlit |
+
+El Proyecto #3 pone el modelo a disposición del equipo de negocio: el **API** (FastAPI, puerto 8000)
+carga el pipeline completo de este repositorio y la **web app** (Streamlit, puerto 8501) lo consume por
+HTTP, sin cargar el modelo. Las instrucciones para levantar cada pieza están en sus README.
 
 Los operadores de sklearn del pipeline (`Mapper`, lags, imputadores, codificador, Winsorizer, Yeo‑Johnson…)
 están en [`predict_future_sales/features.py`](predict_future_sales/features.py); los `.pkl` dependen de ese
